@@ -12,20 +12,21 @@ session does the work, and the technical rules below still apply.
 - `main` and `staging` are copies of upstream. Do not commit to them.
 - `personal` is the everyday branch: upstream, the open PR branches, and this file.
 - Pull requests come from `feature/<topic>`, branched from upstream `staging`, never from `personal`.
-  They leave out this file, `CLAUDE.md` and the rows of local builds in `docs/BUILDS.md`.
+  They leave out this file, `CLAUDE.md` and any rows of local builds in `docs/BUILDS.md`.
 - Commit messages: one plain summary line of what changed and why.
 - Do not push, open a pull request or issue, or force push unless asked.
 
 ## Build
 
-- On Linux, build only through `linux/dc-halo.sh` (see `linux/README.md`). It runs the project's launcher
+- On Linux, build only through `linux/dc-halo.sh` (see `linux/README.md`): `build both` for one CDI, `cdi`
+  for three CD-Rs, `gdi` for two GDIs. It runs the project's launcher
   in a rootless container. Do not use Wine.
 - Leave the host alone: no `sudo`, no system packages, no `pip install` outside a venv. A missing build
   dependency goes in `linux/Containerfile`.
 - Run `.ps1` scripts with `linux/dc-halo.sh shell pwsh -NoProfile -File <script>`, and Python tools with
   `linux/dc-halo.sh shell tools/bin/build-venv/bin/python <script>`.
 - Build images from a clean committed tree. Do not edit tracked files while one builds. Never overwrite an
-  old image. Each image gets a row in `docs/BUILDS.md`.
+  old image. `linux/dc-halo.sh` lists the images made here in `builds.md` beside them, not in `docs/BUILDS.md`.
 - Rebuild all maps in one run, and stage the disc after every map is finished.
 - `src/version.h` holds the campaign and multiplayer percent. Upstream decides it (`docs/VERSIONING.md`).
 
